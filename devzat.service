@@ -1,0 +1,13 @@
+#run in /etc/systemd/system/
+[Unit]
+Description=devzat daemon
+#After=network.target
+StartLimitIntervalSec=0
+[Service]
+Type=simple
+WorkingDirectory=/home/chessy/devzat/
+ExecStart=/home/chessy/devzat/devzat
+restart=on-failure
+TimeoutStopSec=300
+[Install]
+WantedBy=multi-user.target
